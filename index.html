@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -6,41 +6,69 @@
   <title>Tech & Volt | IT · 코딩 · 전기 아카이브</title>
   <style>
     :root {
-      --bg-gradient: radial-gradient(circle at 15% 20%, #1e3a8a 0%, transparent 45%),
-                     radial-gradient(circle at 85% 25%, #0f766e 0%, transparent 45%),
-                     radial-gradient(circle at 50% 85%, #312e81 0%, transparent 50%),
-                     #090d16;
-      --glass-bg: rgba(255, 255, 255, 0.08);
-      --glass-bg-hover: rgba(255, 255, 255, 0.14);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --glass-highlight: rgba(255, 255, 255, 0.35);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --bg-base: #070b14;
+      --glass-surface: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.05) 48%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      --glass-surface-hover: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.09) 48%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+      --glass-rim-top: rgba(255, 255, 255, 0.65);
+      --glass-rim-side: rgba(255, 255, 255, 0.24);
+      --glass-rim-bottom: rgba(255, 255, 255, 0.1);
+      --glass-inner-glow: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6),
+                      0 4px 16px rgba(0, 0, 0, 0.35);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(241, 245, 249, 0.85);
+      --text-muted: rgba(203, 213, 225, 0.68);
       --accent-it: #38bdf8;
-      --accent-code: #a78bfa;
+      --accent-code: #c084fc;
       --accent-elec: #fbbf24;
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-      --modal-backdrop: rgba(4, 7, 15, 0.72);
+      --modal-backdrop: rgba(3, 6, 14, 0.68);
+      --orb-1: #2563eb;
+      --orb-2: #0d9488;
+      --orb-3: #7c3aed;
+      --orb-4: #d97706;
     }
 
     body.light-mode {
-      --bg-gradient: radial-gradient(circle at 15% 20%, #bae6fd 0%, transparent 45%),
-                     radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%),
-                     radial-gradient(circle at 50% 85%, #fef3c7 0%, transparent 50%),
-                     #eef2f6;
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-bg-hover: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-highlight: rgba(255, 255, 255, 1);
+      --bg-base: #e6ecf5;
+      --glass-surface: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(255, 255, 255, 0.68) 100%
+      );
+      --glass-surface-hover: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.82) 100%
+      );
+      --glass-rim-top: rgba(255, 255, 255, 1);
+      --glass-rim-side: rgba(255, 255, 255, 0.82);
+      --glass-rim-bottom: rgba(148, 163, 184, 0.25);
+      --glass-inner-glow: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.14),
+                      0 4px 14px rgba(15, 23, 42, 0.06);
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
       --accent-it: #0284c7;
       --accent-code: #7c3aed;
       --accent-elec: #d97706;
-      --shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
-      --modal-backdrop: rgba(15, 23, 42, 0.35);
+      --modal-backdrop: rgba(15, 23, 42, 0.32);
+      --orb-1: #60a5fa;
+      --orb-2: #34d399;
+      --orb-3: #a78bfa;
+      --orb-4: #fbbf24;
     }
 
     * {
@@ -50,24 +78,121 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background-color: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.6;
-      transition: background 0.4s ease, color 0.3s ease;
-      padding: 24px 16px 64px;
+      transition: background-color 0.45s ease, color 0.3s ease;
+      padding: 24px 16px 72px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    /* 애플 글라스 공통 스타일 */
+    /* 유리 뒤에서 굴절되어 비치는 배경 빛방울(Liquid Orbs) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.62;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    body.light-mode .orb {
+      opacity: 0.52;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: var(--orb-1);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 390px;
+      height: 390px;
+      background: var(--orb-2);
+      top: 18%;
+      right: -70px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 460px;
+      height: 460px;
+      background: var(--orb-3);
+      bottom: -100px;
+      left: 22%;
+      animation-delay: -9s;
+    }
+
+    .orb-4 {
+      width: 260px;
+      height: 260px;
+      background: var(--orb-4);
+      top: 48%;
+      left: 46%;
+      opacity: 0.32;
+      animation-delay: -13s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -22px) scale(1.06); }
+      100% { transform: translate(-20px, 24px) scale(0.96); }
+    }
+
+    /* 애플 리퀴드 글라스(Liquid Glass / 유리알) 핵심 스타일 */
     .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow), inset 0 1px 0 0 var(--glass-highlight);
-      border-radius: 24px;
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      border-radius: 28px;
+      border-top: 1.5px solid var(--glass-rim-top);
+      border-left: 1.2px solid var(--glass-rim-side);
+      border-right: 1px solid var(--glass-rim-bottom);
+      border-bottom: 1px solid var(--glass-rim-bottom);
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 1px var(--glass-rim-top),
+        inset 0 -8px 20px rgba(255, 255, 255, 0.04),
+        inset 0 0 24px var(--glass-inner-glow);
+      overflow: hidden;
+    }
+
+    /* 유리알 상단 곡면 반사광 하이라이트 */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        120% 65% at 20% 0%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.06) 42%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    body.light-mode .glass::before {
+      background: radial-gradient(
+        120% 65% at 20% 0%,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.15) 45%,
+        transparent 72%
+      );
     }
 
     .container {
@@ -75,144 +200,201 @@
       margin: 0 auto;
     }
 
-    /* 상단 내비게이션 바 */
+    /* 상단 내비게이션 바 (물방울 캡슐 형태) */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px;
+      padding: 13px 22px;
       margin-bottom: 28px;
       position: sticky;
       top: 16px;
-      z-index: 10;
+      z-index: 20;
+      border-radius: 999px;
     }
 
     .logo {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 10px;
+      position: relative;
+      z-index: 1;
     }
 
-    .logo-dot {
-      width: 10px;
-      height: 10px;
+    .logo-gem {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #fbbf24);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #38bdf8 55%, #1d4ed8 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), inset 0 1px 2px #fff;
     }
 
     .theme-btn {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-rim-side);
+      border-top-color: var(--glass-rim-top);
       color: var(--text-primary);
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: all 0.25s ease;
     }
 
     .theme-btn:hover {
-      background: var(--glass-bg-hover);
-      transform: translateY(-1px);
+      transform: translateY(-1px) scale(1.02);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     /* 히어로 소개 영역 */
     .hero {
-      padding: 40px 32px;
+      padding: 42px 34px;
       margin-bottom: 28px;
       text-align: left;
     }
 
     .hero-badge {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.14);
+      border-top: 1px solid var(--glass-rim-top);
+      border-left: 1px solid var(--glass-rim-side);
+      border-right: 1px solid var(--glass-rim-bottom);
+      border-bottom: 1px solid var(--glass-rim-bottom);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
       margin-bottom: 16px;
       color: var(--text-secondary);
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 12px;
-      line-height: 1.25;
+      line-height: 1.24;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    body.light-mode .hero h1 {
+      text-shadow: none;
     }
 
     .hero p {
       color: var(--text-secondary);
-      font-size: 1rem;
+      font-size: 1.02rem;
       max-width: 620px;
     }
 
-    /* 카테고리 필터 탭 */
+    /* 카테고리 필터 탭 (유리알 알약 버튼) */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .filter-btn {
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-top: 1.2px solid var(--glass-rim-top);
+      border-left: 1px solid var(--glass-rim-side);
+      border-right: 1px solid var(--glass-rim-bottom);
+      border-bottom: 1px solid var(--glass-rim-bottom);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
       color: var(--text-secondary);
-      padding: 9px 18px;
+      padding: 9px 19px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .filter-btn:hover {
-      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
       color: var(--text-primary);
+      background: var(--glass-surface-hover);
     }
 
     .filter-btn.active {
-      background: var(--text-primary);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(226, 232, 240, 0.82));
       color: #0f172a;
-      border-color: transparent;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28), inset 0 1px 2px #ffffff;
     }
 
     body.light-mode .filter-btn.active {
-      background: #0f172a;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
 
     /* 게시글 카드 그리드 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 마우스 호버 시 빛이 스쳐가는 유리 반사 효과 */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.26) 50%,
+        transparent 100%
+      );
+      transform: rotate(24deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-highlight);
+      transform: translateY(-6px) scale(1.012);
+      background: var(--glass-surface-hover);
+      box-shadow:
+        0 30px 56px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 1.5px var(--glass-rim-top),
+        inset 0 0 32px rgba(255, 255, 255, 0.22);
+    }
+
+    body.light-mode .card:hover {
+      box-shadow:
+        0 28px 50px -12px rgba(15, 23, 42, 0.18),
+        inset 0 1.5px 1.5px #ffffff,
+        inset 0 0 32px rgba(255, 255, 255, 0.95);
+    }
+
+    .card:hover::after {
+      left: 140%;
     }
 
     .card-top {
@@ -225,14 +407,16 @@
     .tag {
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
       letter-spacing: 0.02em;
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
     }
 
-    .tag.it { background: rgba(56, 189, 248, 0.18); color: var(--accent-it); }
-    .tag.code { background: rgba(167, 139, 250, 0.18); color: var(--accent-code); }
-    .tag.elec { background: rgba(251, 191, 36, 0.18); color: var(--accent-elec); }
+    .tag.it { background: rgba(56, 189, 248, 0.22); color: var(--accent-it); }
+    .tag.code { background: rgba(192, 132, 252, 0.22); color: var(--accent-code); }
+    .tag.elec { background: rgba(251, 191, 36, 0.22); color: var(--accent-elec); }
 
     .date {
       font-size: 0.8rem;
@@ -240,26 +424,26 @@
     }
 
     .card h2 {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .card-footer {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-primary);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     /* 글 상세 보기 모달 */
@@ -267,8 +451,8 @@
       position: fixed;
       inset: 0;
       background: var(--modal-backdrop);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -285,33 +469,44 @@
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 32px;
+      padding: 34px;
       position: relative;
-      animation: popIn 0.22s ease;
+      border-radius: 32px;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .close-btn {
       position: absolute;
       top: 20px;
       right: 20px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--glass-rim-side);
+      border-top-color: var(--glass-rim-top);
       color: var(--text-primary);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .modal-body h2 {
-      font-size: 1.5rem;
-      margin: 12px 0 16px;
+      font-size: 1.52rem;
+      margin: 14px 0 16px;
+      letter-spacing: -0.02em;
     }
 
     .modal-body p {
@@ -321,61 +516,74 @@
     }
 
     pre {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: rgba(6, 10, 20, 0.55);
+      border: 1px solid var(--glass-rim-side);
+      border-radius: 18px;
+      padding: 16px 18px;
       overflow-x: auto;
       font-size: 0.86rem;
       color: #e2e8f0;
       margin-top: 12px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     body.light-mode pre {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
     }
 
-    /* 첨부파일 다운로드 버튼 */
+    /* 첨부파일 유리알 다운로드 버튼 */
     .download-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--glass-border);
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--glass-rim-bottom);
     }
 
     .download-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.25));
-      border: 1px solid var(--glass-highlight);
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(192, 132, 252, 0.32));
+      border-top: 1.5px solid var(--glass-rim-top);
+      border-left: 1px solid var(--glass-rim-side);
+      border-right: 1px solid var(--glass-rim-bottom);
+      border-bottom: 1px solid var(--glass-rim-bottom);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.65);
       color: var(--text-primary);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .download-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(167, 139, 250, 0.4));
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.38), inset 0 1px 2px #ffffff;
     }
 
     footer {
       text-align: center;
-      margin-top: 48px;
+      margin-top: 52px;
       font-size: 0.84rem;
       color: var(--text-muted);
     }
   </style>
 </head>
 <body>
+  <!-- 유리 뒤에서 굴절되는 배경 빛방울 -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
   <div class="container">
     <!-- 상단 바 -->
     <header class="glass">
       <div class="logo">
-        <span class="logo-dot"></span>
+        <span class="logo-gem"></span>
         <span>Tech & Volt Lab</span>
       </div>
       <button class="theme-btn" id="themeToggle">라이트 모드 전환</button>
@@ -421,8 +629,8 @@
         date: "2026.12.01",
         title: "분전반 차단기 선정과 배선 굵기 기본 정리",
         summary: "부하 전류 계산부터 배선용 차단기(MCCB)와 누전차단기(ELB) 용량 선정 기준을 핵심만 요약했습니다.",
-        content: "1. 정격전류 산정: 단상 220V 기준 전류(I) = 소비전력(W) / (220 × 역률)로 계산합니다.\n2. 여유율 적용: 연속 부하의 경우 계산된 전류의 1.25배 이상 정격의 차단기를 선정합니다.\n3. 전선 굵기 매칭: 차단기 정격전류보다 전선의 허용전류가 반드시 커야 과열을 방지할 수 있습니다.",
-        code: "// 단상 전류 간편 계산 예시\nconst powerWatt = 2200; // 2.2kW\nconst voltage = 220;\nconst current = powerWatt / voltage; // 10A"
+        content: "1. 정격전류 산정: 단상 220V 기준 전류(I) = 소비전력(W) / (220 × 역률)로 계산합니다.\\n2. 여유율 적용: 연속 부하의 경우 계산된 전류의 1.25배 이상 정격의 차단기를 선정합니다.\\n3. 전선 굵기 매칭: 차단기 정격전류보다 전선의 허용전류가 반드시 커야 과열을 방지할 수 있습니다.",
+        code: "// 단상 전류 간편 계산 예시\\nconst powerWatt = 2200; // 2.2kW\\nconst voltage = 220;\\nconst current = powerWatt / voltage; // 10A"
       },
       {
         id: 2,
@@ -432,7 +640,7 @@
         title: "파이썬으로 반복 문서 작업 자동화하기",
         summary: "매일 수작업으로 정리하던 CSV 데이터를 파이썬 스크립트 한 번으로 요약 보고서로 변환하는 방법입니다.",
         content: "표준 라이브러리인 csv와 pathlib만 사용해도 별도 프로그램 설치 없이 수백 개의 파일을 몇 초 만에 정리할 수 있습니다.",
-        code: "import csv\n\nwith open('log.csv', encoding='utf-8') as f:\n    rows = list(csv.DictReader(f))\n    print(f'총 {len(rows)}건의 데이터 처리 완료')"
+        code: "import csv\\n\\nwith open('log.csv', encoding='utf-8') as f:\\n    rows = list(csv.DictReader(f))\\n    print(f'총 {len(rows)}건의 데이터 처리 완료')"
       },
       {
         id: 3,
@@ -441,7 +649,7 @@
         date: "2026.12.03",
         title: "유튜브 영상 영화관모드 확장프로그램",
         summary: "유튜브 영상 시작시 자동으로 영화관모드로 전환시켜주는 확장프로그램",
-        content: "[압축된 확장프로그램 설치(로드) 방법]\n\n1. 아래 첨부된 'youtube-auto-theater.zip' 파일을 다운로드한 뒤 원하는 폴더에 압축을 풉니다. (내부에 manifest.json과 content.js 파일이 들어있는 폴더가 생성됩니다.)\n2. 크롬(Chrome) 또는 엣지(Edge) 브라우저 주소창에 아래 주소를 입력해 확장프로그램 관리 페이지로 이동합니다.\n   - 크롬: chrome://extensions\n   - 엣지: edge://extensions\n3. 페이지 오른쪽 상단(또는 왼쪽 메뉴)에 있는 '개발자 모드(Developer mode)' 스위치를 켭니다.\n4. 상단에 새로 나타난 '압축해제된 확장 프로그램을 로드합니다(Load unpacked)' 버튼을 클릭합니다.\n5. 압축을 풀어둔 'youtube-auto-theater' 폴더(manifest.json이 들어있는 폴더)를 선택하고 '폴더 선택'을 누릅니다.\n6. 확장프로그램 목록에 추가되면 완료입니다. 이제 유튜브 영상을 재생하면 자동으로 영화관 모드로 전환됩니다.\n7. 아무 영상이나 들어가 작동이 되는지 확인을 하고 작동이 안되면 F5를 눌러 다시 확인합니다. 크롬을 껐다 켜는것도 좋습니다.\n",
+        content: "[압축된 확장프로그램 설치(로드) 방법]\\n\\n1. 아래 첨부된 'youtube-auto-theater.zip' 파일을 다운로드한 뒤 원하는 폴더에 압축을 풉니다. (내부에 manifest.json과 content.js 파일이 들어있는 폴더가 생성됩니다.)\\n2. 크롬(Chrome) 또는 엣지(Edge) 브라우저 주소창에 아래 주소를 입력해 확장프로그램 관리 페이지로 이동합니다.\\n   - 크롬: chrome://extensions\\n   - 엣지: edge://extensions\\n3. 페이지 오른쪽 상단(또는 왼쪽 메뉴)에 있는 '개발자 모드(Developer mode)' 스위치를 켭니다.\\n4. 상단에 새로 나타난 '압축해제된 확장 프로그램을 로드합니다(Load unpacked)' 버튼을 클릭합니다.\\n5. 압축을 풀어둔 'youtube-auto-theater' 폴더(manifest.json이 들어있는 폴더)를 선택하고 '폴더 선택'을 누릅니다.\\n6. 확장프로그램 목록에 추가되면 완료입니다. 이제 유튜브 영상을 재생하면 자동으로 영화관 모드로 전환됩니다.\\n7. 아무 영상이나 들어가 작동이 되는지 확인을 하고 작동이 안되면 F5를 눌러 다시 확인합니다. 크롬을 껐다 켜는것도 좋습니다.",
         code: "",
         attachment: {
           fileName: "youtube-auto-theater.zip",
@@ -533,3 +741,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Re-generated index.html")
