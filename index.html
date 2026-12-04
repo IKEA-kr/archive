@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech & Volt | IT · 코딩 · 전기 아카이브</title>
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 15% 20%, #1e3a8a 0%, transparent 45%),
+                     radial-gradient(circle at 85% 25%, #0f766e 0%, transparent 45%),
+                     radial-gradient(circle at 50% 85%, #312e81 0%, transparent 50%),
+                     #090d16;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-it: #38bdf8;
+      --accent-code: #a78bfa;
+      --accent-elec: #fbbf24;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      --modal-backdrop: rgba(4, 7, 15, 0.72);
+    }
+
+    body.light-mode {
+      --bg-gradient: radial-gradient(circle at 15% 20%, #bae6fd 0%, transparent 45%),
+                     radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%),
+                     radial-gradient(circle at 50% 85%, #fef3c7 0%, transparent 50%),
+                     #eef2f6;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-highlight: rgba(255, 255, 255, 1);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-it: #0284c7;
+      --accent-code: #7c3aed;
+      --accent-elec: #d97706;
+      --shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+      --modal-backdrop: rgba(15, 23, 42, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.4s ease, color 0.3s ease;
+      padding: 24px 16px 64px;
+    }
+
+    /* 애플 글라스 공통 스타일 */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow), inset 0 1px 0 0 var(--glass-highlight);
+      border-radius: 24px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* 상단 내비게이션 바 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      margin-bottom: 28px;
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #fbbf24);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .theme-btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    /* 히어로 소개 영역 */
+    .hero {
+      padding: 40px 32px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 620px;
+    }
+
+    /* 카테고리 필터 탭 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--glass-bg-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: #0f172a;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    body.light-mode .filter-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* 게시글 카드 그리드 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-highlight);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag.it { background: rgba(56, 189, 248, 0.18); color: var(--accent-it); }
+    .tag.code { background: rgba(167, 139, 250, 0.18); color: var(--accent-code); }
+    .tag.elec { background: rgba(251, 191, 36, 0.18); color: var(--accent-elec); }
+
+    .date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.85;
+    }
+
+    /* 글 상세 보기 모달 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 660px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-body h2 {
+      font-size: 1.5rem;
+      margin: 12px 0 16px;
+    }
+
+    .modal-body p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    pre {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin-top: 12px;
+    }
+
+    body.light-mode pre {
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 바 -->
+    <header class="glass">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>Tech & Volt Lab</span>
+      </div>
+      <button class="theme-btn" id="themeToggle">라이트 모드 전환</button>
+    </header>
+
+    <!-- 소개 배너 -->
+    <section class="hero glass">
+      <span class="hero-badge">PERSONAL ARCHIVE · IT / CODING / ELECTRICAL</span>
+      <h1>기술과 전기를 기록하는 공간</h1>
+      <p>시스템 구축, 자동화 코딩, 그리고 실무 전기 설비 및 회로 지식을 유리처럼 투명하고 간결하게 정리합니다.</p>
+    </section>
+
+    <!-- 카테고리 필터 -->
+    <nav class="filter-bar">
+      <button class="filter-btn active" data-filter="all">전체 보기</button>
+      <button class="filter-btn" data-filter="it">IT · 시스템</button>
+      <button class="filter-btn" data-filter="code">코딩 · 자동화</button>
+      <button class="filter-btn" data-filter="elec">전기 · 설비</button>
+    </nav>
+
+    <!-- 게시글 카드 목록 -->
+    <main class="grid" id="postGrid"></main>
+
+    <footer>
+      © 2026 Tech & Volt Lab · Powered by GitHub Pages
+    </footer>
+  </div>
+
+  <!-- 글 상세 팝업 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box glass">
+      <button class="close-btn" id="closeModal">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const posts = [
+      {
+        id: 1,
+        category: "elec",
+        categoryName: "전기 · 설비",
+        date: "2026.12.01",
+        title: "분전반 차단기 선정과 배선 굵기 기본 정리",
+        summary: "부하 전류 계산부터 배선용 차단기(MCCB)와 누전차단기(ELB) 용량 선정 기준을 핵심만 요약했습니다.",
+        content: "1. 정격전류 산정: 단상 220V 기준 전류(I) = 소비전력(W) / (220 × 역률)로 계산합니다.\n2. 여유율 적용: 연속 부하의 경우 계산된 전류의 1.25배 이상 정격의 차단기를 선정합니다.\n3. 전선 굵기 매칭: 차단기 정격전류보다 전선의 허용전류가 반드시 커야 과열을 방지할 수 있습니다.",
+        code: "// 단상 전류 간편 계산 예시\nconst powerWatt = 2200; // 2.2kW\nconst voltage = 220;\nconst current = powerWatt / voltage; // 10A"
+      },
+      {
+        id: 2,
+        category: "code",
+        categoryName: "코딩 · 자동화",
+        date: "2026.12.02",
+        title: "파이썬으로 반복 문서 작업 자동화하기",
+        summary: "매일 수작업으로 정리하던 CSV 데이터를 파이썬 스크립트 한 번으로 요약 보고서로 변환하는 방법입니다.",
+        content: "표준 라이브러리인 csv와 pathlib만 사용해도 별도 프로그램 설치 없이 수백 개의 파일을 몇 초 만에 정리할 수 있습니다.",
+        code: "import csv\n\nwith open('log.csv', encoding='utf-8') as f:\n    rows = list(csv.DictReader(f))\n    print(f'총 {len(rows)}건의 데이터 처리 완료')"
+      },
+      {
+        id: 3,
+        category: "it",
+        categoryName: "IT · 시스템",
+        date: "2026.12.03",
+        title: "홈 네트워크 안정화를 위한 메시 와이파이 배치 팁",
+        summary: "층간이나 벽체로 인한 무선 음영 구역을 줄이기 위한 공유기 위치 선정과 유선 백홀 구성 원리입니다.",
+        content: "1. 메인 공유기는 집 중앙의 개방된 위치에 둡니다.\n2. 서브 노드는 메인 신호가 최소 60% 이상 잡히는 중간 지점에 배치해야 속도 저하가 적습니다.\n3. 가능하면 노드 간 연결을 랜선(유선 백홀)으로 묶는 것이 가장 안정적입니다.",
+        code: ""
+      },
+      {
+        id: 4,
+        category: "elec",
+        categoryName: "전기 · 설비",
+        date: "2026.12.04",
+        title: "리튬 배터리 팩 자작 시 BMS 보호회로 배선 주의사항",
+        summary: "직렬 셀 구성(3S, 4S)에서 밸런스 선 연결 순서와 절연 처리 체크리스트입니다.",
+        content: "BMS 연결 시에는 반드시 B-(마이너스) 단자를 가장 먼저 연결하고, 밸런스 커넥터는 낮은 전압 셀(B1, B2...) 순서대로 결합해야 보호회로 소손을 막을 수 있습니다.",
+        code: ""
+      }
+    ];
+
+    const postGrid = document.getElementById("postGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const themeToggle = document.getElementById("themeToggle");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    function renderPosts(filter = "all") {
+      postGrid.innerHTML = "";
+      const filtered = filter === "all" ? posts : posts.filter(p => p.category === filter);
+
+      filtered.forEach(post => {
+        const card = document.createElement("article");
+        card.className = "card glass";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="tag ${post.category}">${post.categoryName}</span>
+              <span class="date">${post.date}</span>
+            </div>
+            <h2>${post.title}</h2>
+            <p>${post.summary}</p>
+          </div>
+          <div class="card-footer">자세히 읽기 →</div>
+        `;
+        card.addEventListener("click", () => openPost(post));
+        postGrid.appendChild(card);
+      });
+    }
+
+    function openPost(post) {
+      modalBody.innerHTML = `
+        <span class="tag ${post.category}">${post.categoryName}</span>
+        <h2>${post.title}</h2>
+        <p>${post.content}</p>
+        ${post.code ? `<pre><code>${post.code}</code></pre>` : ""}
+      `;
+      modalOverlay.classList.add("open");
+    }
+
+    closeModal.addEventListener("click", () => modalOverlay.classList.remove("open"));
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove("open");
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPosts(btn.dataset.filter);
+      });
+    });
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      themeToggle.textContent = isLight ? "다크 모드 전환" : "라이트 모드 전환";
+    });
+
+    renderPosts();
+  </script>
+</body>
+</html>
